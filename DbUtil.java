@@ -21,8 +21,8 @@ public final class DbUtil {
                     + "&characterEncoding=utf8&allowPublicKeyRetrieval=true";
 
     // ===== 必填：按本机 MySQL 填写 =====
-    private static final String USER = "root";     // TODO 改成你的 MySQL 用户名
-    private static final String PASS = "123456";   // TODO 改成你的 MySQL 密码
+    private static final String USER = "root";     // MySQL 用户名
+    private static final String PASS = "123456";   // MySQL 密码：123456
     // ===================================
 
     private static boolean initialized = false;

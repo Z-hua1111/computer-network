@@ -16,14 +16,14 @@ import java.util.Locale;
  *   TCP + BufferedReader/PrintWriter 字符流，UTF-8，一行一条消息，| 分隔。
  *   连接建立后服务端先发一行 AIBAN|学号后4位|本机IP|监听端口，客户端先读并打印，不回复。
  *
- * 使用前请把下面两个 TODO 改成组长（你们组自己定的人）的学号后 3 / 4 位。
- * 也可以运行时用命令行参数覆盖：java Server 9212 1234
+ * 学号后 3 / 4 位已按 2400470213 填好（后3位 213 / 后4位 0213）。
+ * 也可以运行时用命令行参数覆盖：java Server 9213 0213
  */
 public class Server {
 
     // ===== 必填：按组长学号填写 =====
-    private static final String LEADER_ID_LAST4 = "1234"; // TODO 改成组长学号后4位
-    private static final int PORT = 9000 + 123;            // TODO 123 改成组长学号后3位
+    private static final String LEADER_ID_LAST4 = "0213"; // 学号后4位：0213
+    private static final int PORT = 9000 + 213;            // 9000 + 学号后3位（213）= 9213
     // ================================
 
     public static void main(String[] args) {
