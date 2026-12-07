@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术说明 · 应答 ACK</title>
+<style>
+    /* ============================================================
+       应答 ACK · 技术说明页（Bento 便当盒风，与 index.html 同一套变量）
+       ============================================================ */
+    :root{
+        --bg:#eff0ed;
+        --card:#fbfbfa;
+        --panel:#f7f8f5;
+        --line:#e4e6e1;
+        --line-soft:#eceee9;
+        --ink:#16181a;
+        --muted:#6f736c;
+        --muted-2:#9a9e96;
+        --solid:#17181a;
+        --radius-xl:24px;
+        --radius-md:12px;
+        --shadow:0 1px 2px rgba(20,24,18,.04), 0 8px 24px rgba(20,24,18,.05);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+        font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+        background:
+            radial-gradient(1200px 600px at 15% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
+            radial-gradient(900px 500px at 100% 0%, #f7f8f5 0%, rgba(247,248,245,0) 55%),
+            var(--bg);
+        color:var(--ink);
+        line-height:1.75;
+        min-height:100vh;
+        -webkit-font-smoothing:antialiased;
+    }
+    .mono{font-family:"Cascadia Mono","Consolas","SFMono-Regular","Courier New",monospace;}
+
+    /* ================= 顶部导航 ================= */
+    .nav{
+        position:sticky;
+        top:0;
+        z-index:30;
+        background:rgba(239,240,237,.82);
+        backdrop-filter:blur(14px);
+        border-bottom:1px solid rgba(228,230,225,.7);
+    }
+    .nav-inner{
+        max-width:1200px;
+        margin:0 auto;
+        padding:16px 32px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:24px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;}
+    .brand-mark{
+        width:28px;height:28px;
+        border-radius:8px;
+        background:var(--solid);
+        color:#fff;
+        display:flex;align-items:center;justify-content:center;
+        font-size:11px;font-weight:700;
+        letter-spacing:.3px;
+    }
+    .brand-name{font-size:17px;font-weight:700;letter-spacing:.3px;}
+    .nav-right{display:flex;align-items:center;gap:22px;font-size:14px;}
+    .nav-right a{color:var(--muted);text-decoration:none;transition:color .16s;}
+    .nav-right a:hover{color:var(--ink);}
+    .nav-pill{
+        padding:6px 14px;
+        border:1px solid var(--line);
+        border-radius:999px;
+        background:#fff;
+        color:var(--ink)!important;
+    }
+
+    /* ================= 页头 ================= */
+    .hero{
+        max-width:1200px;
+        margin:0 auto;
+        padding:54px 32px 22px;
+    }
+    .eyebrow{
+        display:block;
+        font-size:11px;
+        letter-spacing:.18em;
+        color:var(--muted-2);
+        margin-bottom:14px;
+    }
+    .hero h1{
+        font-size:38px;
+        line-height:1.25;
+        letter-spacing:-.5px;
+        font-weight:800;
+        margin-bottom:14px;
+    }
+    .hero p.lead{
+        font-size:15px;
+        color:var(--muted);
+        max-width:720px;
+    }
+
+    /* ================= 通用容器 ================= */
+    .wrap{max-width:1200px;margin:0 auto;padding:0 32px 10px;}
+    section.block{
+        background:var(--card);
+        border:1px solid var(--line);
+        border-radius:var(--radius-xl);
+        padding:30px 32px;
+        box-shadow:var(--shadow);
+        margin-bottom:18px;
+    }
+    .block-head{
+        display:flex;
+        align-items:baseline;
+        gap:12px;
+        flex-wrap:wrap;
+        margin-bottom:22px;
+    }
+    .block-no{
+        font-family:"Cascadia Mono","Consolas",monospace;
+        font-size:11px;
+        letter-spacing:.1em;
+        color:var(--muted);
+        background:var(--panel);
+        border:1px solid var(--line);
+        border-radius:8px;
+        padding:3px 9px;
+        line-height:1.4;
+    }
+    .block-head h2{font-size:20px;letter-spacing:-.2px;font-weight:700;}
+    .block-head .sub{font-size:12.5px;color:var(--muted-2);}
+
+    /* ================= 架构分层 ================= */
+    .arch{
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:16px;
+        overflow:hidden;
+    }
+    .arch-row{
+        display:grid;
+        grid-template-columns:84px 200px 1fr;
+        gap:18px;
+        align-items:center;
+        padding:15px 20px;
+        border-bottom:1px solid var(--line-soft);
+    }
+    .arch-row:last-child{border-bottom:none;}
+    .arch-row .layer{
+        font-size:11.5px;
+        color:var(--muted);
+        background:var(--panel);
+        border:1px solid var(--line);
+        border-radius:8px;
+        padding:4px 0;
+        text-align:center;
+        letter-spacing:.5px;
+        white-space:nowrap;
+    }
+    .arch-row .name{font-size:14.5px;font-weight:700;}
+    .arch-row .desc{font-size:13px;color:var(--muted);}
+
+    .note{
+        margin-top:16px;
+        font-size:12.5px;
+        color:var(--muted);
+        background:var(--panel);
+        border-left:3px solid var(--solid);
+        border-radius:0 10px 10px 0;
+        padding:12px 16px;
+        line-height:1.7;
+    }
+    .note .mono{color:var(--ink);}
+
+    /* ================= 表格 ================= */
+    .table-wrap{
+        overflow-x:auto;
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:16px;
+    }
+    table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:660px;}
+    thead th{
+        background:var(--panel);
+        color:var(--muted-2);
+        font-weight:500;
+        font-size:11px;
+        letter-spacing:.12em;
+        text-align:left;
+        padding:12px 16px;
+        border-bottom:1px solid var(--line);
+        white-space:nowrap;
+    }
+    tbody td{
+        padding:13px 16px;
+        border-bottom:1px solid var(--line-soft);
+        vertical-align:top;
+        color:var(--muted);
+    }
+    tbody tr:last-child td{border-bottom:none;}
+    td .req{color:var(--ink);font-weight:700;font-family:"Cascadia Mono","Consolas",monospace;font-size:13px;}
+    td .mono{color:var(--muted);font-size:12.5px;}
+    .tag{
+        display:inline-block;
+        font-size:11.5px;
+        padding:2px 9px;
+        border-radius:999px;
+        background:var(--panel);
+        border:1px solid var(--line);
+        color:var(--muted);
+        white-space:nowrap;
+    }
+
+    /* ================= 网格 ================= */
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+
+    /* ================= 数据库表 ================= */
+    .db-card{
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:20px 22px;
+    }
+    .db-card h3{
+        font-size:14px;
+        display:flex;
+        align-items:center;
+        gap:8px;
+        margin-bottom:5px;
+    }
+    .db-card h3 .mono{font-weight:700;font-size:13.5px;color:var(--ink);}
+    .db-card .db-role{
+        font-size:12px;
+        color:var(--muted-2);
+        margin-bottom:12px;
+        display:block;
+        line-height:1.6;
+    }
+    .db-card ul{list-style:none;font-size:12.5px;}
+    .db-card li{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        padding:6px 0;
+        border-bottom:1px dashed var(--line-soft);
+        color:var(--muted);
+    }
+    .db-card li:last-child{border-bottom:none;}
+    .db-card li .fname{color:var(--ink);}
+    .db-card li .ftype{color:var(--muted-2);font-size:11.5px;font-family:"Cascadia Mono","Consolas",monospace;}
+    .pk{color:var(--muted-2);font-size:10.5px;margin-left:5px;letter-spacing:.05em;}
+
+    /* ================= 实现要点 ================= */
+    .point{
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:20px 22px;
+    }
+    .point h3{font-size:14px;margin-bottom:8px;font-weight:700;}
+    .point p{font-size:13px;color:var(--muted);line-height:1.75;}
+    .point p + p{margin-top:7px;}
+    .point .mono{font-size:12.5px;color:var(--ink);}
+
+    /* ================= 加分项 ================= */
+    .bonus{display:flex;flex-direction:column;gap:12px;}
+    .bonus-item{
+        display:flex;
+        gap:14px;
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:18px 20px;
+    }
+    .bonus-icon{
+        flex:0 0 30px;
+        height:30px;
+        border-radius:9px;
+        background:var(--solid);
+        color:#fff;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:11px;
+        font-weight:700;
+        font-family:"Cascadia Mono","Consolas",monospace;
+    }
+    .bonus-body h3{font-size:14px;margin-bottom:4px;font-weight:700;}
+    .bonus-body p{font-size:13px;color:var(--muted);}
+
+    /* ================= 已知限制 ================= */
+    .limit{
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:20px 22px;
+    }
+    .limit ul{list-style:none;font-size:13px;color:var(--muted);}
+    .limit li{position:relative;padding-left:16px;margin-bottom:10px;line-height:1.75;}
+    .limit li:last-child{margin-bottom:0;}
+    .limit li::before{
+        content:"";
+        position:absolute;
+        left:2px;
+        top:9px;
+        width:5px;height:5px;
+        border-radius:50%;
+        background:#c3c6bf;
+    }
+    .limit strong{color:var(--ink);font-weight:600;}
+
+    /* ================= 页脚 ================= */
+    .footer{
+        max-width:1200px;
+        margin:14px auto 0;
+        padding:24px 32px 36px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:16px;
+        flex-wrap:wrap;
+        font-size:12.5px;
+        color:var(--muted-2);
+        border-top:1px solid var(--line);
+    }
+    .footer .mono{font-size:12px;color:var(--muted-2);}
+    .footer a{color:var(--muted-2);text-decoration:none;}
+    .footer a:hover{color:var(--ink);}
+
+    @media(max-width:900px){
+        .grid-2{grid-template-columns:1fr;}
+        .nav-inner,.hero,.wrap,.footer{padding-left:20px;padding-right:20px;}
+        .hero{padding-top:34px;}
+        .hero h1{font-size:28px;}
+        section.block{padding:22px 20px;}
+        .arch-row{grid-template-columns:1fr;gap:6px;padding:14px 16px;}
+        .arch-row .layer{width:80px;}
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="nav">
+    <div class="nav-inner">
+        <div class="brand">
+            <div class="brand-mark">ACK</div>
+            <div class="brand-name">应答 ACK</div>
+        </div>
+        <nav class="nav-right">
+            <a href="index.html">返回登录</a>
+            <a class="nav-pill" href="index.html">进入系统</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== 页头 ===== -->
+<div class="hero">
+    <span class="eyebrow">TECHNICAL DOCUMENT</span>
+    <h1>技术说明</h1>
+    <p class="lead">本系统由 Java Socket 服务端、MySQL 数据库与 Spring Boot 网页版三部分组成。本页说明整体架构、通信协议、数据库结构以及关键实现，供验收与评阅参考。</p>
+</div>
+
+<div class="wrap">
+
+    <!-- ===== 01 系统架构 ===== -->
+    <section class="block">
+        <div class="block-head">
+            <span class="block-no">01</span>
+            <h2>系统架构</h2>
+            <span class="sub">自浏览器到数据库，逐层说明</span>
+        </div>
+
+        <div class="arch">
+            <div class="arch-row">
+                <span class="layer">表现层</span>
+                <span class="name">浏览器</span>
+                <span class="desc">原生 HTML / CSS / JavaScript，无需安装任何客户端</span>
+            </div>
+            <div class="arch-row">
+                <span class="layer">Web 层</span>
+                <span class="name">Spring Boot 网页版</span>
+                <span class="desc">Spring Boot 3.5.6 · Java 17 · 监听 8080，提供 REST 接口</span>
+            </div>
+            <div class="arch-row">
+                <span class="layer">网关层</span>
+                <span class="name">TcpGateway</span>
+                <span class="desc">会话级 Socket 长连接，负责 HTTP 与 TCP 协议之间的转换</span>
+            </div>
+            <div class="arch-row">
+                <span class="layer">服务层</span>
+                <span class="name">Server 服务端</span>
+                <span class="desc">原生 ServerSocket 监听端口 9213，一连接一线程</span>
+            </div>
+            <div class="arch-row">
+                <span class="layer">数据层</span>
+                <span class="name">MySQL</span>
+                <span class="desc">数据库 ai_ban，四张表，启动时自动建库建表</span>
+            </div>
+        </div>
+
+        <p class="note">
+            端口编号规则：服务端端口取「9000 + 学号后 3 位」，即 9000 + 213 = 9213；网页版固定使用 8080。浏览器只与 8080 通信，由 TcpGateway 转发到 9213，因此网页版不会绕过原有的 Socket 通信逻辑，业务规则仍然唯一地保留在服务端。
+        </p>
+    </section>
+
+    <!-- ===== 02 通信协议 ===== -->
+    <section class="block">
+        <div class="block-head">
+            <span class="block-no">02</span>
+            <h2>通信协议</h2>
+            <span class="sub">一行一条消息，以竖线分隔字段，UTF-8 编码</span>
+        </div>
+
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">
+            客户端与服务器建立 TCP 连接后，服务器立即下发一行标识信息，用于客户端确认对端身份与端口：
+            <span class="mono" style="color:var(--ink);">ACK|0213|&lt;服务器IP&gt;|9213</span>
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>命令</th>
+                        <th>请求格式</th>
+                        <th>成功返回</th>
+                        <th>权限</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="req">LOGIN</span></td>
+                        <td><span class="mono">LOGIN|角色|用户名|密码</span></td>
+                        <td><span class="mono">OK|角色|欢迎，用户名</span></td>
+                        <td><span class="tag">公开</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="req">ASK</span></td>
+                        <td><span class="mono">ASK|关键词</span></td>
+                        <td><span class="mono">OK|问题|解答|建议<br>MISS|已记录，等待教师补充</span></td>
+                        <td><span class="tag">学生</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="req">FEEDBACK</span></td>
+                        <td><span class="mono">FEEDBACK|关键词</span></td>
+                        <td><span class="mono">OK|已收到</span></td>
+                        <td><span class="tag">学生</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="req">TOPLIST</span></td>
+                        <td><span class="mono">TOPLIST|</span></td>
+                        <td><span class="mono">OK|关键词:次数;关键词:次数;…</span></td>
+                        <td><span class="tag">教师</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="req">ADD</span></td>
+                        <td><span class="mono">ADD|关键词|解答|建议</span></td>
+                        <td><span class="mono">OK|已入库</span></td>
+                        <td><span class="tag">教师</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="req">QUIT</span></td>
+                        <td><span class="mono">QUIT|</span></td>
+                        <td><span class="mono">BYE|</span></td>
+                        <td><span class="tag">已登录</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="note">
+            统一错误返回为 <span class="mono">ERR|错误说明</span>。参数个数、空字段、角色越权均由服务端校验后拒绝，例如学生发送 TOPLIST 会收到「ERR|越权：只有教师可以查看高频问题」。协议格式错误时返回对应的正确格式提示，便于调试。
+        </p>
+    </section>
+
+    <!-- ===== 03 数据库设计 ===== -->
+    <section class="block">
+        <div class="block-head">
+            <span class="block-no">03</span>
+            <h2>数据库设计</h2>
+            <span class="sub">库名 ai_ban，四张表，InnoDB · utf8mb4</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="db-card">
+                <h3><span class="mono">user</span><span class="tag">账号</span></h3>
+                <span class="db-role">保存学生与教师账号，登录时按角色 + 用户名 + 密码三项校验</span>
+                <ul>
+                    <li><span class="fname">username<span class="pk">PK</span></span><span class="ftype">VARCHAR(50)</span></li>
+                    <li><span class="fname">password</span><span class="ftype">VARCHAR(50)</span></li>
+                    <li><span class="fname">role</span><span class="ftype">VARCHAR(10)</span></li>
+                </ul>
+            </div>
+
+            <div class="db-card">
+                <h3><span class="mono">kb</span><span class="tag">知识库</span></h3>
+                <span class="db-role">答疑的核心数据表，关键词直接作主键，避免重复条目</span>
+                <ul>
+                    <li><span class="fname">keyword<span class="pk">PK</span></span><span class="ftype">VARCHAR(100)</span></li>
+                    <li><span class="fname">question</span><span class="ftype">VARCHAR(200)</span></li>
+                    <li><span class="fname">answer</span><span class="ftype">TEXT</span></li>
+                    <li><span class="fname">advice</span><span class="ftype">TEXT</span></li>
+                </ul>
+            </div>
+
+            <div class="db-card">
+                <h3><span class="mono">feedback</span><span class="tag">学习难点</span></h3>
+                <span class="db-role">记录每位学生标记的疑难关键词，以「学生 + 关键词」为联合主键做频次累计</span>
+                <ul>
+                    <li><span class="fname">username<span class="pk">PK</span></span><span class="ftype">VARCHAR(50)</span></li>
+                    <li><span class="fname">keyword<span class="pk">PK</span></span><span class="ftype">VARCHAR(100)</span></li>
+                    <li><span class="fname">cnt</span><span class="ftype">INT</span></li>
+                    <li><span class="fname">last_time</span><span class="ftype">DATETIME</span></li>
+                </ul>
+            </div>
+
+            <div class="db-card">
+                <h3><span class="mono">pending</span><span class="tag">待补充</span></h3>
+                <span class="db-role">学生提问未命中知识库时写入，供教师后续补充；入库后自动删除该条目</span>
+                <ul>
+                    <li><span class="fname">keyword<span class="pk">PK</span></span><span class="ftype">VARCHAR(100)</span></li>
+                    <li><span class="fname">cnt</span><span class="ftype">INT</span></li>
+                    <li><span class="fname">last_time</span><span class="ftype">DATETIME</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="note">
+            服务端启动时自动执行建库建表，并以 INSERT IGNORE 写入 6 条课程知识库（三次握手、UDP、Socket、IP 地址、C/S 架构、OSI 七层）与 2 个演示账号，因此首次运行无需手工执行任何 SQL 脚本。
+        </p>
+    </section>
+
+    <!-- ===== 04 关键实现 ===== -->
+    <section class="block">
+        <div class="block-head">
+            <span class="block-no">04</span>
+            <h2>关键实现</h2>
+            <span class="sub">从协议层到表现层的四处设计取舍</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="point">
+                <h3>会话级连接与自动重连</h3>
+                <p>网页版为每个浏览器会话维持一条独立的 TCP 连接，而不是每次接口调用都重新建连，减少握手开销。</p>
+                <p>服务端重启后，本地 Socket 未必立即感知对端关闭，会出现「写不报错、读回空」的假连接。网关因此设置建连 3 秒、读取 8 秒超时，请求失败后强制关闭并重连重试一次。</p>
+            </div>
+
+            <div class="point">
+                <h3>一连接一线程</h3>
+                <p>服务端在 accept 之后为每个客户端新建一个线程处理，互不阻塞，可同时服务多个客户端与网页会话。</p>
+                <p>每个连接独立维护自己的登录状态与失败次数，不同用户的会话不会互相干扰。</p>
+            </div>
+
+            <div class="point">
+                <h3>协议字段净化</h3>
+                <p>协议以竖线分隔字段，若用户输入的内容里含竖线或换行，会破坏整条消息的结构。</p>
+                <p>服务端与网关在拼接消息前对每个字段单独处理：竖线替换为全角「｜」，换行替换为空格。净化只作用于字段，不作用于整条消息，以免破坏分隔符。</p>
+            </div>
+
+            <div class="point">
+                <h3>登录失败限制</h3>
+                <p>同一连接连续登录失败达到 3 次，服务端直接返回终止提示并关闭连接，避免暴力猜测密码。</p>
+                <p>权限校验同样放在服务端：提问仅限学生，高频统计与知识库补充仅限教师，前端界面只是隐藏入口，不作为安全边界。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 05 选做加分项 ===== -->
+    <section class="block">
+        <div class="block-head">
+            <span class="block-no">05</span>
+            <h2>选做加分项</h2>
+            <span class="sub">题面 3.2 中实现的两项</span>
+        </div>
+
+        <div class="bonus">
+            <div class="bonus-item">
+                <div class="bonus-icon">01</div>
+                <div class="bonus-body">
+                    <h3>Spring Boot 网页版</h3>
+                    <p>在原有 C/S 程序之外，用 Spring Boot 实现浏览器端访问。浏览器通过 HTTP 调用 /api 接口，由 TcpGateway 转换为题面 4.3 的原文消息发给服务端，业务逻辑与数据仍保存在原服务端与数据库中，网页版不另写一套规则。</p>
+                </div>
+            </div>
+
+            <div class="bonus-item">
+                <div class="bonus-icon">02</div>
+                <div class="bonus-body">
+                    <h3>AI 内容显式标识与免责说明</h3>
+                    <p>界面常驻免责声明，说明回答由课程知识库自动匹配生成、仅供参考、不作为最终结论；每条回答末尾追加同样的标注，桌面客户端同步实现该标识。这一项与「密码 MD5 加盐」在题面中为二选一，本设计选择实现 AI 内容标识。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 06 已知限制 ===== -->
+    <section class="block">
+        <div class="block-head">
+            <span class="block-no">06</span>
+            <h2>已知限制</h2>
+            <span class="sub">如实说明，便于后续扩展</span>
+        </div>
+
+        <div class="limit">
+            <ul>
+                <li><strong>待补充问题暂无查看入口。</strong>学生提问未命中时会写入 pending 表，教师补充后该条自动删除，但当前协议未提供查询该表的命令，教师端界面也就无法列出待补充清单。后续可增设一条读取命令与对应接口。</li>
+                <li><strong>账号密码为明文存储。</strong>题面要求 MD5 加盐与 AI 内容标识二选一，本设计选择后者；如需强化，可在此基础上改为加盐哈希校验。</li>
+                <li><strong>知识库匹配为关键词精确匹配。</strong>未做分词与相似度计算，因此提问措辞需要与知识库关键词一致，否则会走未命中分支。</li>
+                <li><strong>网页版连接为单机演示规模。</strong>会话级长连接未做连接池与超时回收，用于课堂演示足够，但不适用于高并发场景。</li>
+            </ul>
+        </div>
+    </section>
+
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+    <span>应答 ACK · 课程知识库答疑小助手 · 计算机网络与编程 结课设计</span>
+    <span class="mono">Server :9213 · Web :8080 · MySQL ai_ban</span>
+</footer>
+
+</body>
+</html>

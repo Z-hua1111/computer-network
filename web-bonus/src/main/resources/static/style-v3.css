@@ -1,0 +1,572 @@
+/* ============================================================
+   应答 ACK · Bento（便当盒）风格 · 简洁版  —— v3
+   与 v2 并存：v2 = 学院蓝 SaaS 风，v3 = 浅灰便当盒风
+   页面结构：导航 + 两块卡片（品牌 / 登录）+ 工作区 + 页脚
+   ============================================================ */
+
+:root{
+    --bg:#eff0ed;
+    --card:#fbfbfa;
+    --line:#e4e6e1;
+    --line-soft:#eceee9;
+    --ink:#16181a;
+    --muted:#6f736c;
+    --muted-2:#9a9e96;
+    --solid:#17181a;
+    --ok:#22c55e;
+    --radius-xl:24px;
+    --radius-md:12px;
+    --shadow:0 1px 2px rgba(20,24,18,.04), 0 8px 24px rgba(20,24,18,.05);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+    background:
+        radial-gradient(1200px 600px at 15% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
+        radial-gradient(900px 500px at 100% 0%, #f7f8f5 0%, rgba(247,248,245,0) 55%),
+        var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+}
+
+.mono{font-family:"Cascadia Mono","Consolas","SFMono-Regular","Courier New",monospace;}
+.hidden{display:none!important;}
+.muted{color:var(--muted-2);font-size:13px;}
+
+/* ================= 顶部导航 ================= */
+.nav{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:rgba(239,240,237,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(228,230,225,.7);
+}
+.nav-inner{
+    max-width:1400px;
+    margin:0 auto;
+    padding:16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{
+    width:28px;height:28px;
+    border-radius:8px;
+    background:var(--solid);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;
+    letter-spacing:.3px;
+}
+.brand-name{font-size:17px;font-weight:700;letter-spacing:.3px;}
+.nav-links{display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:26px;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .16s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-user{
+    font-size:13px;
+    color:var(--muted);
+    padding:6px 14px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+}
+
+/* ================= 两块卡片 ================= */
+.bento{
+    max-width:1400px;
+    margin:0 auto;
+    padding:26px 32px 10px;
+}
+.bento-grid{
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:18px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:28px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+}
+
+/* —— 左：品牌卡 —— */
+.card-hero{
+    grid-column:1 / 8;
+    grid-row:1 / 2;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+.hero-top{display:flex;align-items:flex-start;gap:18px;}
+.hero-logo{
+    width:70px;height:70px;
+    border-radius:20px;
+    background:#fff;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;font-weight:800;
+    letter-spacing:-.5px;
+    flex:0 0 auto;
+    box-shadow:0 6px 18px rgba(20,24,18,.06);
+}
+.hero-title{display:flex;flex-direction:column;gap:3px;padding-top:6px;}
+.hero-title h1{font-size:32px;line-height:1.15;letter-spacing:.5px;}
+.hero-title p{font-size:16px;color:var(--muted);}
+.hero-desc{
+    font-size:14px;
+    color:var(--muted);
+    max-width:520px;
+    line-height:1.8;
+}
+.hero-media{
+    flex:1;
+    min-height:330px;
+    border-radius:18px;
+    overflow:hidden;
+    background:#e8eae5;
+}
+.hero-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* —— 右：登录卡 —— */
+.card-login{
+    grid-column:8 / 13;
+    grid-row:1 / 2;
+    display:flex;
+    flex-direction:column;
+    padding:30px;
+}
+.card-login h2{font-size:26px;letter-spacing:.5px;margin-bottom:6px;}
+.card-login .sub{font-size:13.5px;color:var(--muted);margin-bottom:22px;}
+
+.field{position:relative;margin-bottom:12px;}
+.field .ico{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#8b8f87;
+    display:flex;
+    pointer-events:none;
+}
+.field input,
+.field select{
+    width:100%;
+    height:48px;
+    padding:0 16px 0 44px;
+    background:#ecedea;
+    border:1px solid transparent;
+    border-radius:var(--radius-md);
+    font-size:14.5px;
+    color:var(--ink);
+    font-family:inherit;
+    outline:none;
+    transition:background .16s, border-color .16s, box-shadow .16s;
+    appearance:none;
+}
+.field input::placeholder{color:#9aa096;}
+.field input:focus,
+.field select:focus{
+    background:#fff;
+    border-color:#c9ccc4;
+    box-shadow:0 0 0 4px rgba(23,24,26,.05);
+}
+.field.select::after{
+    content:"";
+    position:absolute;
+    right:17px;
+    top:20px;
+    width:7px;height:7px;
+    border-right:1.6px solid #8b8f87;
+    border-bottom:1.6px solid #8b8f87;
+    transform:rotate(45deg);
+    pointer-events:none;
+}
+
+.login-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:4px 2px 18px;
+    font-size:13px;
+    color:var(--muted);
+}
+.login-row label{display:flex;align-items:center;gap:7px;cursor:pointer;}
+.login-row input[type="checkbox"]{
+    width:15px;height:15px;
+    accent-color:#17181a;
+    cursor:pointer;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    height:48px;
+    padding:0 20px;
+    border:none;
+    border-radius:var(--radius-md);
+    font-size:14.5px;
+    font-weight:600;
+    font-family:inherit;
+    cursor:pointer;
+    transition:transform .12s, background .16s, box-shadow .16s;
+}
+.btn:active{transform:translateY(1px);}
+.btn-solid{background:var(--solid);color:#fff;width:100%;box-shadow:0 8px 20px rgba(23,24,26,.16);}
+.btn-solid:hover{background:#000;}
+.btn-solid:disabled{background:#b9bcb4;cursor:not-allowed;box-shadow:none;}
+.btn-ghost{
+    background:#fff;
+    color:var(--ink);
+    border:1px solid var(--line);
+    height:40px;
+    font-weight:500;
+}
+.btn-ghost:hover{border-color:#c9ccc4;}
+
+#loginMsg{
+    min-height:16px;
+    font-size:12.5px;
+    color:#c0392b;
+    margin:8px 2px 0;
+    line-height:1.5;
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:16px 0 12px;
+    font-size:12px;
+    color:var(--muted-2);
+    white-space:nowrap;
+}
+.divider::before,
+.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+}
+.demo-row{display:flex;gap:10px;}
+.demo-pill{
+    flex:1;
+    background:#f1f2ef;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 8px;
+    font-size:12px;
+    color:var(--muted);
+    cursor:pointer;
+    text-align:center;
+    font-family:inherit;
+    transition:background .16s, border-color .16s;
+}
+.demo-pill:hover{background:#e9eae6;border-color:#d6d9d1;}
+.demo-pill b{color:var(--ink);font-weight:600;}
+
+/* 登录卡底部的一行状态 */
+.login-status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:auto;
+    padding-top:18px;
+    font-size:12px;
+    color:var(--muted);
+}
+.login-status .dot{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--ok);
+    box-shadow:0 0 0 3px rgba(34,197,94,.16);
+    flex:0 0 auto;
+}
+.login-status code{
+    font-family:"Cascadia Mono","Consolas",monospace;
+    font-size:11.5px;
+    color:var(--muted-2);
+    background:#f1f2ef;
+    border-radius:6px;
+    padding:2px 8px;
+}
+
+/* ================= 登录后的工作区 ================= */
+.workspace{
+    max-width:1400px;
+    margin:0 auto;
+    padding:26px 32px 20px;
+}
+.ws-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:20px 26px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+.ws-head h2{font-size:19px;letter-spacing:.3px;}
+.ws-head .ws-sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.ws-grid{
+    display:grid;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:18px;
+}
+.ws-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:24px 26px;
+    box-shadow:var(--shadow);
+}
+.ws-card h3{
+    font-size:15.5px;
+    margin-bottom:4px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.ws-card .ws-hint{font-size:12.5px;color:var(--muted);margin-bottom:16px;}
+.col-7{grid-column:1 / 8;}
+.col-5{grid-column:8 / 13;}
+.col-12{grid-column:1 / 13;}
+
+.inline-form{display:flex;gap:10px;}
+.inline-form .field{flex:1;margin:0;}
+.field.no-ico input{padding-left:16px;}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.chip{
+    font-size:12.5px;
+    color:var(--muted);
+    background:#f1f2ef;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+    cursor:pointer;
+    font-family:inherit;
+    transition:background .16s,color .16s,border-color .16s;
+}
+.chip:hover{background:#17181a;color:#fff;border-color:#17181a;}
+
+.answer-card{margin-top:18px;}
+.answer-block{
+    border-left:3px solid #17181a;
+    padding:2px 0 2px 16px;
+    margin-bottom:18px;
+}
+.answer-block:last-child{margin-bottom:0;}
+.answer-label{
+    font-size:11.5px;
+    color:var(--muted-2);
+    letter-spacing:1.5px;
+    margin-bottom:6px;
+}
+.answer-title{font-size:18px;font-weight:700;line-height:1.45;}
+.answer-text{font-size:14px;color:#3a3d38;line-height:1.85;}
+.disclaimer{
+    margin-top:16px;
+    font-size:12px;
+    color:var(--muted-2);
+    background:#f4f5f2;
+    border-radius:10px;
+    padding:10px 14px;
+    line-height:1.6;
+}
+
+/* 高频问题条 */
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:6px;}
+.bar-row{display:flex;align-items:center;gap:12px;font-size:13.5px;}
+.bar-row span:first-child{min-width:74px;color:var(--ink);}
+.bar-track{
+    flex:1;
+    height:9px;
+    background:#eceee9;
+    border-radius:999px;
+    overflow:hidden;
+}
+.bar{
+    height:100%;
+    background:linear-gradient(90deg,#17181a,#4b5145);
+    border-radius:999px;
+    transition:width .4s ease;
+}
+.bar-row b{min-width:24px;text-align:right;font-weight:600;}
+
+/* 日志 */
+.log{
+    background:#1a1c19;
+    border-radius:var(--radius-md);
+    padding:14px 16px;
+    height:240px;
+    overflow:auto;
+    font-family:"Cascadia Mono","Consolas","SFMono-Regular",monospace;
+    font-size:12px;
+    line-height:1.85;
+    color:#c9cec2;
+    white-space:pre-wrap;
+    word-break:break-all;
+}
+
+/* ================= 页脚 ================= */
+.footer{
+    max-width:1400px;
+    margin:22px auto 0;
+    padding:24px 32px 34px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    font-size:12.5px;
+    color:var(--muted-2);
+    border-top:1px solid var(--line);
+}
+.footer .foot-links{display:flex;gap:22px;}
+.footer a{color:var(--muted-2);text-decoration:none;}
+.footer a:hover{color:var(--ink);}
+
+/* ================= 响应式 ================= */
+@media(max-width:1060px){
+    .nav-inner{padding:14px 20px;}
+    .nav-links{display:none;}
+    .bento,.workspace,.footer{padding-left:20px;padding-right:20px;}
+    .card-hero,.card-login{grid-column:1 / 13;grid-row:auto;}
+    .hero-media{min-height:220px;}
+    .hero-title h1{font-size:27px;}
+    .hero-logo{width:58px;height:58px;font-size:16px;border-radius:16px;}
+    .col-7,.col-5,.col-12{grid-column:1 / 13;}
+}
+/* ============================================================
+   工作区：学生端 / 教师端（Bento 卡片语言）
+   ============================================================ */
+
+.ws-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:22px 28px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+.ws-id{display:flex;flex-direction:column;gap:3px;}
+.ws-tag{
+    font-size:10.5px;
+    letter-spacing:2.4px;
+    color:var(--muted-2);
+}
+.ws-id h2{font-size:20px;letter-spacing:.3px;}
+.ws-id p{font-size:12.5px;color:var(--muted);}
+
+.panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:26px 28px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+}
+.panel-head{margin-bottom:18px;}
+.eyebrow{
+    display:inline-block;
+    font-size:10.5px;
+    letter-spacing:2.6px;
+    color:var(--muted-2);
+    margin-bottom:7px;
+}
+.panel-head h3{
+    font-size:17px;
+    letter-spacing:.2px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:6px;
+}
+.panel-head p{font-size:12.5px;color:var(--muted);line-height:1.7;}
+
+.stack{display:flex;flex-direction:column;gap:18px;}
+
+.ask-bar{display:flex;gap:10px;align-items:center;}
+.ask-bar .field{flex:1;margin:0;}
+.btn-inline{width:auto;padding:0 24px;flex:0 0 auto;height:48px;}
+.btn-mini{height:32px;padding:0 14px;font-size:12.5px;font-weight:500;}
+
+/* 答案卡 */
+.answer{
+    margin-top:20px;
+    background:#f7f8f5;
+    border:1px solid var(--line-soft);
+    border-radius:18px;
+    padding:22px 24px;
+}
+.answer-row{
+    padding-left:16px;
+    border-left:2px solid #17181a;
+    margin-bottom:18px;
+}
+.answer-row:last-child{margin-bottom:0;}
+.answer-label{display:block;margin-bottom:5px;}
+
+/* 空状态 */
+.empty{
+    border:1px dashed #d6d9d1;
+    border-radius:14px;
+    padding:28px;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted-2);
+}
+
+/* 高频问题：带序号的条形 */
+.bars{counter-reset:rank;display:flex;flex-direction:column;}
+.bar-row{
+    counter-increment:rank;
+    padding:13px 0;
+    border-bottom:1px solid var(--line-soft);
+}
+.bar-row:last-child{border-bottom:none;padding-bottom:0;}
+.bar-row::before{
+    content:counter(rank,decimal-leading-zero);
+    font-family:"Cascadia Mono","Consolas",monospace;
+    font-size:12px;
+    color:var(--muted-2);
+    min-width:24px;
+    flex:0 0 auto;
+}
+.bar-row b{font-size:14.5px;}
+
+@media(max-width:720px){
+    .ws-top{flex-direction:column;align-items:flex-start;}
+    .ask-bar{flex-wrap:wrap;}
+    .btn-inline{width:100%;}
+}.ws-grid{align-items:start;}

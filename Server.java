@@ -10,11 +10,11 @@ import java.sql.SQLException;
 import java.util.Locale;
 
 /**
- * AI 学伴 · 课程知识库答疑小助手 —— 服务端（A 负责）
+ * 应答 ACK · 课程知识库答疑小助手 —— 服务端（A 负责）
  *
  * 约定（题面 4.1 / 4.3）：
  *   TCP + BufferedReader/PrintWriter 字符流，UTF-8，一行一条消息，| 分隔。
- *   连接建立后服务端先发一行 AIBAN|学号后4位|本机IP|监听端口，客户端先读并打印，不回复。
+ *   连接建立后服务端先发一行 ACK|学号后4位|本机IP|监听端口，客户端先读并打印，不回复。
  *
  * 学号后 3 / 4 位已按 2400470213 填好（后3位 213 / 后4位 0213）。
  * 也可以运行时用命令行参数覆盖：java Server 9213 0213
@@ -88,7 +88,7 @@ public class Server {
                             new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true)
             ) {
                 String ip = socket.getLocalAddress().getHostAddress();
-                out.println("AIBAN|" + last4 + "|" + ip + "|" + port);
+                out.println("ACK|" + last4 + "|" + ip + "|" + port);
 
                 String line;
                 while ((line = in.readLine()) != null) {

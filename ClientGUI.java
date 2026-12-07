@@ -25,10 +25,10 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
 /**
- * AI 学伴 · 课程知识库答疑小助手 —— 客户端（Swing 图形界面版）
+ * 应答 ACK · 课程知识库答疑小助手 —— 客户端（Swing 图形界面版）
  *
  * 功能与控制台版完全一致，仅界面不同；同样遵守题面 4.1 / 4.3 的通信约定。
- * 连接后先读服务端 AIBAN 标识行并显示在消息区，登录后按角色显示不同功能按钮。
+ * 连接后先读服务端 ACK 标识行并显示在消息区，登录后按角色显示不同功能按钮。
  * 网络收发放在后台线程，避免阻塞界面（Swing EDT）。
  *
  * 运行：java ClientGUI
@@ -63,7 +63,7 @@ public class ClientGUI extends JFrame {
     private volatile boolean busy = false;
 
     public ClientGUI() {
-        super("AI 学伴 · 课程知识库答疑小助手");
+        super("应答 ACK · 课程知识库答疑小助手");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(720, 560);
         setLocationRelativeTo(null);
@@ -96,11 +96,18 @@ public class ClientGUI extends JFrame {
 
         // 中部：消息显示区
         log.setEditable(false);
-        log.setFont(new Font("Consolas", Font.PLAIN, 13));
+        log.setFont(new Font("微软雅黑", Font.PLAIN, 13));
         log.setBackground(new Color(250, 250, 250));
         JScrollPane scroll = new JScrollPane(log);
         scroll.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
-        add(scroll, BorderLayout.CENTER);
+        // 【加分项】AI 生成内容显式标识与免责说明（界面常驻）
+        JLabel disclaimer = new JLabel(
+                "※ 本系统回答由课程知识库关键词匹配生成，仅供学习参考，不作为唯一答案，请以教师讲解为准。");
+        disclaimer.setForeground(new Color(120, 120, 120));
+        JPanel centerPanel = new JPanel(new BorderLayout());
+        centerPanel.add(disclaimer, BorderLayout.NORTH);
+        centerPanel.add(scroll, BorderLayout.CENTER);
+        add(centerPanel, BorderLayout.CENTER);
 
         // 底部：功能按钮区（登录后按角色显示）
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -124,11 +131,11 @@ public class ClientGUI extends JFrame {
         addBtn.addActionListener(e -> onAdd());
         quitBtn.addActionListener(e -> onQuit());
 
-        append("欢迎使用 AI 学伴 · 课程知识库答疑小助手。");
+        append("欢迎使用 应答 ACK · 课程知识库答疑小助手。");
         append("请先填写主机和端口，点击【连接】。");
     }
 
-    /** 连接服务端，并读取首行 AIBAN 标识 */
+    /** 连接服务端，并读取首行 ACK 标识 */
     private void onConnect(ActionEvent e) {
         String host = hostField.getText().trim();
         int port;
@@ -150,8 +157,12 @@ public class ClientGUI extends JFrame {
                 SwingUtilities.invokeLater(() -> {
                     append(b == null ? "(未收到标识行)" : b);
                     connectBtn.setEnabled(false);
+                    // 【修复】连接成功后要重新放开登录输入框，原代码漏了这三行，导致点完连接后账号密码框被禁用、敲不进字
+                    userField.setEnabled(true);
+                    passField.setEnabled(true);
+                    roleBox.setEnabled(true);
                     loginBtn.setEnabled(true);
-                    if (b != null && b.startsWith("AIBAN|")) {
+                    if (b != null && b.startsWith("ACK|")) {
                         append("连接成功，请登录。");
                     } else {
                         append("警告：服务端标识行异常，请确认服务端程序。");
@@ -212,6 +223,8 @@ public class ClientGUI extends JFrame {
                 append("【知识点】" + (p.length > 1 ? p[1] : ""));
                 append("【解  答】" + (p.length > 2 ? p[2] : ""));
                 append("【学习建议】" + (p.length > 3 ? p[3] : ""));
+                // 【加分项】每条 AI 答疑结果后追加生成来源与免责提示
+                append("※ 以上内容由课程知识库自动匹配生成，仅供参考，不作为最终结论。");
             } else {
                 append("服务端：" + resp);
             }

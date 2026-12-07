@@ -9,11 +9,11 @@ import java.util.Locale;
 import java.util.Scanner;
 
 /**
- * AI 学伴 · 课程知识库答疑小助手 —— 客户端（控制台菜单版）
+ * 应答 ACK · 课程知识库答疑小助手 —— 客户端（控制台菜单版）
  *
  * 与服务端约定（题面 4.1 / 4.3）：
  *   TCP + BufferedReader/PrintWriter 字符流，UTF-8，一行一条消息，| 分隔。
- *   连接建立后服务端先发一行 AIBAN|学号后4位|本机IP|监听端口，本程序先读并打印，不回复。
+ *   连接建立后服务端先发一行 ACK|学号后4位|本机IP|监听端口，本程序先读并打印，不回复。
  *
  * 运行：
  *   java Client                     使用默认 127.0.0.1:9213
@@ -38,7 +38,7 @@ public class Client {
             }
         }
 
-        System.out.println("===== AI 学伴 · 课程知识库答疑小助手（客户端）=====");
+        System.out.println("===== 应答 ACK · 课程知识库答疑小助手（客户端）=====");
         System.out.println("正在连接 " + host + ":" + port + " ...");
 
         try (
@@ -51,8 +51,8 @@ public class Client {
             // 1) 先读取并打印服务端标识行（题面硬性要求）
             String banner = in.readLine();
             System.out.println(banner);
-            if (banner == null || !banner.startsWith("AIBAN|")) {
-                System.out.println("警告：未收到合法的 AIBAN 标识行，请确认服务端程序正确。");
+            if (banner == null || !banner.startsWith("ACK|")) {
+                System.out.println("警告：未收到合法的 ACK 标识行，请确认服务端程序正确。");
             }
 
             // 2) 登录，失败最多重试 3 次

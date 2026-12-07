@@ -1,0 +1,25 @@
+# 编译产物
+build/
+out/
+*.class
+
+# Maven / Spring Boot
+target/
+web-bonus/target/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Office 临时锁文件
+~$*
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 运行日志
+*.log

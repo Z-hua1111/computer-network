@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应答 ACK · 课程知识库答疑助手</title>
+<link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+
+<header class="nav">
+    <div class="nav-inner">
+        <div class="brand">
+            <span class="logo">A</span>
+            <span class="brand-name">应答 ACK</span>
+        </div>
+        <nav class="nav-links">
+            <span id="navUser" class="nav-user">未登录</span>
+            <a href="#about">关于</a>
+            <a href="tech.html">技术说明</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+
+    <!-- ================= 登录视图 ================= -->
+    <section id="loginCard" class="hero">
+        <div class="hero-left">
+            <h1>应答 ACK</h1>
+            <p class="hero-sub">课程知识库答疑助手</p>
+            <ul class="hero-list">
+                <li>基于课程知识库的关键词智能答疑</li>
+                <li>学生提问自动汇总，教师端看高频难点</li>
+                <li>知识库可在线补充，问答即时生效</li>
+            </ul>
+            <a class="ghost-btn" href="tech.html">了解技术架构 <span class="arrow">→</span></a>
+        </div>
+
+        <form class="login-card" onsubmit="return false;">
+            <h2>登录</h2>
+
+            <div class="field select">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/>
+                </svg>
+                <select id="role">
+                    <option value="student">学生 student</option>
+                    <option value="teacher">教师 teacher</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/>
+                </svg>
+                <input id="username" placeholder="用户名" autocomplete="off">
+            </div>
+
+            <div class="field">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/>
+                    <path d="M8.4 10.5V8a3.6 3.6 0 1 1 7.2 0v2.5"/>
+                </svg>
+                <input id="password" type="password" placeholder="密码" autocomplete="off">
+            </div>
+
+            <button id="loginBtn" class="primary block">登录</button>
+            <p id="loginMsg" class="error"></p>
+            <p class="foot-hint">演示账号　学生 s2026 / stu123　　教师 t2026 / tea123</p>
+        </form>
+    </section>
+
+    <!-- ================= 登录后工作区 ================= -->
+    <section id="main" class="workspace hidden">
+
+        <div class="ws-head">
+            <div>
+                <h2 id="who">学生 · s2026</h2>
+                <p class="ws-sub">已连接到课程知识库服务</p>
+            </div>
+            <button id="quitBtn" class="ghost-btn small">退出</button>
+        </div>
+
+        <div class="ws-grid">
+            <div class="ws-main">
+
+                <!-- 学生视图 -->
+                <section id="studentPanel">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>AI 答疑</h3>
+                            <span class="tag">关键词匹配</span>
+                        </div>
+                        <div class="ask-row">
+                            <input id="askKeyword" placeholder="输入关键词，例如：三次握手">
+                            <button id="askBtn" class="primary">提问</button>
+                        </div>
+                        <div class="chips">
+                            <span class="chip">三次握手</span>
+                            <span class="chip">UDP</span>
+                            <span class="chip">Socket</span>
+                            <span class="chip">IP地址</span>
+                            <span class="chip">CS架构</span>
+                            <span class="chip">OSI</span>
+                        </div>
+                    </div>
+
+                    <div id="answerCard" class="card answer hidden">
+                        <div class="answer-top">
+                            <span class="tag tag-strong">知识点</span>
+                            <h2 id="aPoint"></h2>
+                        </div>
+                        <div class="answer-block">
+                            <span class="tag">解答</span>
+                            <p id="aAnswer"></p>
+                        </div>
+                        <div class="answer-block">
+                            <span class="tag">延伸学习建议</span>
+                            <p id="aAdvice"></p>
+                        </div>
+                        <p class="disclaimer">本回答基于课程预设知识库生成，仅供参考。</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>提交学习难点</h3>
+                            <span class="tag tag-weak">累计统计</span>
+                        </div>
+                        <div class="ask-row">
+                            <input id="feedbackKeyword" placeholder="输入还没弄懂的关键词">
+                            <button id="feedbackBtn" class="secondary">提交</button>
+                        </div>
+                        <p class="hint">同一关键词重复提交会自动累加次数，教师端可看到 Top3。</p>
+                    </div>
+                </section>
+
+                <!-- 教师视图 -->
+                <section id="teacherPanel" class="hidden">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>班级高频问题 Top3</h3>
+                            <button id="topBtn" class="secondary small">刷新</button>
+                        </div>
+                        <div id="topList" class="bars">
+                            <p class="empty">点击右上角「刷新」获取统计结果</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>补充知识库</h3>
+                            <span class="tag tag-weak">即时生效</span>
+                        </div>
+                        <div class="stack">
+                            <input id="addKeyword" placeholder="关键词，例如：量子计算">
+                            <input id="addAnswer" placeholder="解答内容">
+                            <input id="addAdvice" placeholder="延伸学习建议">
+                            <button id="addBtn" class="primary block">入库</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="ws-side">
+                <div class="card notice">
+                    <p class="notice-title">使用须知</p>
+                    <p>本系统回答由课程知识库关键词匹配生成，仅供学习参考，不作为唯一答案，请以教师讲解为准。</p>
+                </div>
+
+                <div class="card" id="tech">
+                    <p class="notice-title">连接信息</p>
+                    <p class="mono" id="banner">正在连接服务端…</p>
+                    <p class="hint">题面要求：连接建立后服务端先下发 ACK 标识行。</p>
+                </div>
+
+                <div class="card">
+                    <p class="notice-title">协议日志</p>
+                    <div id="log" class="log"></div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h3>关于本项目</h3>
+        <p>应答 ACK是《计算机网络与编程》结课设计作品：C/S 架构、TCP 通信、MySQL 持久化，
+        以「课程知识库 + 关键词匹配」实现轻量化智能答疑，含控制台版、桌面图形版与网页版三种客户端形态。</p>
+    </section>
+
+</main>
+
+<footer class="foot">
+    应答 ACK v1.0 · 计算机网络与编程结课设计 · 2026.12
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

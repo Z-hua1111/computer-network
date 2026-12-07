@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>应答 ACK · 课程知识库答疑（网页版）</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-mark">AI</span>
+            <span>应答 ACK<small>课程知识库答疑系统</small></span>
+        </div>
+        <div class="nav-links">
+            <span class="nav-item active">首页</span>
+            <span class="nav-item">AI 答疑</span>
+            <span class="nav-item">学习反馈</span>
+            <span class="nav-item">教师管理</span>
+        </div>
+        <span id="navUser" class="nav-user">未登录</span>
+    </nav>
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">计算机网络与编程 · 结课设计作品</p>
+            <h1>应答 ACK · 课程知识库答疑</h1>
+            <p>基于 C/S 架构与 TCP 通信的轻量化智能答疑系统 · Web 扩展版</p>
+        </div>
+        <div class="badges">
+            <span class="badge">HTTP 8080</span>
+            <span class="badge">TCP 9213</span>
+        </div>
+    </header>
+
+    <p class="site-disclaimer">※ 本系统回答由课程知识库关键词匹配生成，仅供学习参考，不作为唯一答案，请以教师讲解为准。</p>
+
+    <section class="card banner-card">
+        <div class="card-title">连接标识（题面 4.1 要求先读 ACK 行）</div>
+        <div id="banner" class="mono muted">正在连接服务端…</div>
+    </section>
+
+    <section id="loginCard" class="card login-card">
+        <div class="card-title">登录</div>
+        <div class="form-grid">
+            <label>
+                <span>角色</span>
+                <select id="role">
+                    <option value="student">学生 student</option>
+                    <option value="teacher">教师 teacher</option>
+                </select>
+            </label>
+            <label>
+                <span>用户名</span>
+                <input id="username" placeholder="s2026 / t2026" autocomplete="off">
+            </label>
+            <label>
+                <span>密码</span>
+                <input id="password" type="password" placeholder="stu123 / tea123" autocomplete="off">
+            </label>
+        </div>
+        <div class="actions">
+            <button id="loginBtn" class="primary">登录</button>
+        </div>
+        <p id="loginMsg" class="error"></p>
+        <p class="hint">演示账号：学生 <code>s2026 / stu123</code> · 教师 <code>t2026 / tea123</code></p>
+    </section>
+
+    <main id="main" class="hidden">
+        <div class="userbar">
+            <span id="who"></span>
+            <button id="quitBtn" class="ghost">退出</button>
+        </div>
+
+        <section id="studentPanel" class="hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">AI 答疑</div>
+                    <div class="inline">
+                        <input id="askKeyword" placeholder="输入关键词，如：三次握手">
+                        <button id="askBtn">提问</button>
+                    </div>
+                    <div class="chips">
+                        <span class="chip">三次握手</span>
+                        <span class="chip">UDP</span>
+                        <span class="chip">Socket</span>
+                        <span class="chip">IP地址</span>
+                        <span class="chip">CS架构</span>
+                        <span class="chip">OSI</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">提交学习难点</div>
+                    <div class="inline">
+                        <input id="feedbackKeyword" placeholder="输入难点关键词">
+                        <button id="feedbackBtn">提交</button>
+                    </div>
+                    <p class="hint">同一关键词重复提交会自动累加次数。</p>
+                </div>
+            </div>
+
+            <div id="answerCard" class="card answer hidden">
+                <div class="answer-head">
+                    <span class="pill">知识点</span>
+                    <h2 id="aPoint"></h2>
+                </div>
+                <div class="answer-block">
+                    <span class="pill">解答</span>
+                    <p id="aAnswer"></p>
+                </div>
+                <div class="answer-block">
+                    <span class="pill">延伸学习建议</span>
+                    <p id="aAdvice"></p>
+                </div>
+                <p class="disclaimer">本回答基于课程预设知识库生成，仅供参考。</p>
+            </div>
+        </section>
+
+        <section id="teacherPanel" class="hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">班级高频问题 Top3</div>
+                    <button id="topBtn">查看 Top3</button>
+                    <div id="topList" class="bars"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">补充 / 修改知识库</div>
+                    <label><span>关键词</span><input id="addKeyword"></label>
+                    <label><span>解答</span><input id="addAnswer"></label>
+                    <label><span>延伸学习建议</span><input id="addAdvice"></label>
+                    <div class="actions">
+                        <button id="addBtn" class="primary">入库</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="log" class="card log"></div>
+    </main>
+
+    <footer>
+        <div>© 2026 计算机网络与编程 · 应答 ACK课程知识库答疑小助手</div>
+        <div>扩展部分：Web 层仅作展示，核心通信仍走题面 4.1 / 4.3 的 TCP 协议 · 学号后四位 0213</div>
+    </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
