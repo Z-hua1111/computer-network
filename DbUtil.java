@@ -203,6 +203,40 @@ public final class DbUtil {
         return sb.length() == 0 ? "暂无高频问题" : sb.toString();
     }
 
+    /** 列出知识库全部条目，供网页展示。每条用 @@ 分隔字段、;; 分隔条目 */
+    public static String listKnowledge() throws SQLException {
+        StringBuilder sb = new StringBuilder();
+        String sql = "SELECT keyword, answer, advice FROM kb ORDER BY keyword";
+        try (Connection c = getConnection(); Statement st = c.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                if (sb.length() > 0) {
+                    sb.append(";;");
+                }
+                sb.append(rs.getString("keyword")).append("@@")
+                  .append(rs.getString("answer")).append("@@")
+                  .append(rs.getString("advice") == null ? "" : rs.getString("advice"));
+            }
+        }
+        return sb.toString();
+    }
+
+    /** 列出待补充问题（学生未命中的关键词），按次数降序。格式：关键词:次数,... */
+    public static String listPending() throws SQLException {
+        StringBuilder sb = new StringBuilder();
+        String sql = "SELECT keyword, cnt FROM pending ORDER BY cnt DESC, last_time DESC";
+        try (Connection c = getConnection(); Statement st = c.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                if (sb.length() > 0) {
+                    sb.append(",");
+                }
+                sb.append(rs.getString("keyword")).append(":").append(rs.getInt("cnt"));
+            }
+        }
+        return sb.length() == 0 ? "暂无待补充问题" : sb.toString();
+    }
+
     /** 教师新增或修改知识库条目，新增后学生再问可立即命中 */
     public static void addKnowledge(String keyword, String answer, String advice) throws SQLException {
         try (Connection c = getConnection()) {

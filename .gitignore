@@ -23,3 +23,10 @@ Thumbs.db
 
 # 运行日志
 *.log
+
+# 工作助手本地记录（非项目代码）
+.workbuddy/
+
+# 已弃用的实验样式（未被引用的旧版本）
+web-bonus/src/main/resources/static/style-chat.css
+web-bonus/src/main/resources/static/style-extra.css

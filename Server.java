@@ -88,7 +88,7 @@ public class Server {
                             new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true)
             ) {
                 String ip = socket.getLocalAddress().getHostAddress();
-                out.println("ACK|" + last4 + "|" + ip + "|" + port);
+                out.println("AIBAN|" + last4 + "|" + ip + "|" + port);
 
                 String line;
                 while ((line = in.readLine()) != null) {
@@ -131,6 +131,10 @@ public class Server {
                     return topList(p);
                 case "ADD":
                     return add(p);
+                case "KBLIST":
+                    return kbList(p);
+                case "PENDINGLIST":
+                    return pendingList(p);
                 case "QUIT":
                     return quit(p);
                 default:
@@ -224,6 +228,36 @@ public class Server {
             try {
                 DbUtil.addKnowledge(p[1].trim(), p[2].trim(), p[3]);
                 return "OK|已入库";
+            } catch (SQLException e) {
+                return "ERR|数据库异常，请稍后重试";
+            }
+        }
+
+        /** 列出知识库全部条目；登录用户均可查看，供网页展示词条一览。 */
+        private String kbList(String[] p) {
+            if (username == null) {
+                return "ERR|请先登录";
+            }
+            if (!(p.length == 1 || (p.length == 2 && p[1].isEmpty()))) {
+                return "ERR|KBLIST 格式错误：KBLIST|";
+            }
+            try {
+                return "OK|" + DbUtil.listKnowledge();
+            } catch (SQLException e) {
+                return "ERR|数据库异常，请稍后重试";
+            }
+        }
+
+        /** 列出待补充问题；仅教师可查看。 */
+        private String pendingList(String[] p) {
+            if (!"teacher".equals(role)) {
+                return "ERR|越权：只有教师可以查看待补充问题";
+            }
+            if (!(p.length == 1 || (p.length == 2 && p[1].isEmpty()))) {
+                return "ERR|PENDINGLIST 格式错误：PENDINGLIST|";
+            }
+            try {
+                return "OK|" + DbUtil.listPending();
             } catch (SQLException e) {
                 return "ERR|数据库异常，请稍后重试";
             }

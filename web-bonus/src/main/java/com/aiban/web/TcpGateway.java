@@ -83,7 +83,8 @@ public class TcpGateway {
         in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
         out = new PrintWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true);
         banner = in.readLine();
-        if (banner == null || !banner.startsWith("ACK|")) {
+        // 兼容两种服务端标识行：新版发 ACK|，旧版发 AIBAN|
+        if (banner == null || !(banner.startsWith("ACK|") || banner.startsWith("AIBAN|"))) {
             throw new IOException("未收到合法的 ACK 标识行：" + banner);
         }
     }

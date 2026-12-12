@@ -162,7 +162,7 @@ public class ClientGUI extends JFrame {
                     passField.setEnabled(true);
                     roleBox.setEnabled(true);
                     loginBtn.setEnabled(true);
-                    if (b != null && b.startsWith("ACK|")) {
+                    if (b != null && (b.startsWith("AIBAN|") || b.startsWith("ACK|"))) {
                         append("连接成功，请登录。");
                     } else {
                         append("警告：服务端标识行异常，请确认服务端程序。");

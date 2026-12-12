@@ -51,8 +51,8 @@ public class Client {
             // 1) 先读取并打印服务端标识行（题面硬性要求）
             String banner = in.readLine();
             System.out.println(banner);
-            if (banner == null || !banner.startsWith("ACK|")) {
-                System.out.println("警告：未收到合法的 ACK 标识行，请确认服务端程序正确。");
+            if (banner == null || !(banner.startsWith("AIBAN|") || banner.startsWith("ACK|"))) {
+                System.out.println("警告：未收到合法的 AIBAN 标识行，请确认服务端程序正确。");
             }
 
             // 2) 登录，失败最多重试 3 次

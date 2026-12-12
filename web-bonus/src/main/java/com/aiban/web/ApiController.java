@@ -59,6 +59,18 @@ public class ApiController {
         return call("ADD|" + s(body.get("keyword")) + "|" + s(body.get("answer")) + "|" + s(body.get("advice")));
     }
 
+    /** 知识库全部条目：OK|关键词@@解答@@建议;;... */
+    @GetMapping("/api/kb")
+    public String kbList() {
+        return call("KBLIST|");
+    }
+
+    /** 待补充问题（仅教师）：OK|关键词:次数,... */
+    @GetMapping("/api/pending")
+    public String pendingList() {
+        return call("PENDINGLIST|");
+    }
+
     @PostMapping("/api/quit")
     public String quit() {
         String response = call("QUIT|");
