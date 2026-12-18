@@ -23,6 +23,11 @@ Thumbs.db
 
 # 运行日志
 *.log
+server-out.txt
+server-err.txt
+
+# 本地数据库备份
+kb_backup_*.sql
 
 # 工作助手本地记录（非项目代码）
 .workbuddy/

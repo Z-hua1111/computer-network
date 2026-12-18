@@ -159,6 +159,11 @@ $('loginBtn').onclick = async () => {
             return;
         }
         currentRole = role;
+        /* 网址保留当前端标识：?role=teacher / ?role=student（不刷新页面） */
+        const landing = new URL(location.href);
+        landing.searchParams.delete('as');
+        landing.searchParams.set('role', role);
+        history.replaceState(null, '', landing);
         const isTeacher = role === 'teacher';
         $('loginCard').classList.add('hidden');
         $('main').classList.remove('hidden');
@@ -495,18 +500,37 @@ $('quitBtn').onclick = async () => {
     try { await call('/api/quit'); } catch (e) { /* ignore */ }
     term('INFO', '用户退出登录');
     currentRole = null;
+    const back = new URL(location.href);
+    back.searchParams.delete('role');
+    back.searchParams.delete('as');
+    history.replaceState(null, '', back.pathname);
     $('main').classList.add('hidden');
     $('loginCard').classList.remove('hidden');
     $('loginBtn').disabled = false;
     $('loginMsg').textContent = '';
 };
 
+/* ---------- 网址直达：?role=teacher/student 预选角色 ---------- */
+(function () {
+    const role = new URLSearchParams(location.search).get('role');
+    if (role === 'student' || role === 'teacher') setRole(role);
+})();
+
 /* ---------- 演示直达 ?as=student/teacher ---------- */
+/* 先退出旧会话并清除 Cookie，避免沿用上次登录的角色 */
 (function () {
     const as = new URLSearchParams(location.search).get('as');
     if (as !== 'student' && as !== 'teacher') return;
-    setRole(as);
-    $('username').value = as === 'teacher' ? 't2026' : 's2026';
-    $('password').value = as === 'teacher' ? 'tea123' : 'stu123';
-    setTimeout(() => $('loginBtn').click(), 400);
+    (async () => {
+        try { await call('/api/quit'); } catch (e) { /* 旧会话可能已断开，忽略 */ }
+        document.cookie.split(';').forEach((pair) => {
+            const name = pair.split('=')[0].trim();
+            if (name) document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        });
+        try { await call('/api/session'); } catch (e) { /* 建立新会话 */ }
+        setRole(as);
+        $('username').value = as === 'teacher' ? 't2026' : 's2026';
+        $('password').value = as === 'teacher' ? 'tea123' : 'stu123';
+        setTimeout(() => $('loginBtn').click(), 300);
+    })();
 })();

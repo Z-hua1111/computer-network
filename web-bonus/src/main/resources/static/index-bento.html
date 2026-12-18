@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>应答 ACK · 课程知识库答疑助手</title>
+<link rel="stylesheet" href="style-v3.css">
+</head>
+<body>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="nav">
+    <div class="nav-inner">
+        <div class="brand">
+            <div class="brand-mark">ACK</div>
+            <div class="brand-name">应答 ACK</div>
+        </div>
+        <nav class="nav-links">
+            <a href="tech.html">技术说明</a>
+            <a href="#about">关于</a>
+        </nav>
+        <div class="nav-right">
+            <span id="navUser" class="nav-user">未登录</span>
+        </div>
+    </div>
+</header>
+
+<!-- ================= 登录页：两块卡片 ================= -->
+<div class="bento">
+    <section id="loginCard" class="bento-grid">
+
+        <!-- 左：品牌 -->
+        <article class="card card-hero">
+            <div class="hero-top">
+                <div class="hero-logo">ACK</div>
+                <div class="hero-title">
+                    <h1>应答 ACK</h1>
+                    <p>课程知识库答疑助手</p>
+                </div>
+            </div>
+            <p class="hero-desc">
+                基于课程知识库的智能答疑。问题若未命中，会如实记录并交给老师补齐。
+            </p>
+            <div class="hero-media">
+                <img src="bento-hero.jpg" alt="学习场景">
+            </div>
+        </article>
+
+        <!-- 右：登录 -->
+        <article class="card card-login">
+            <h2>欢迎登录</h2>
+            <p class="sub">登录 应答 ACK，开启更高效的学习之旅</p>
+
+            <div class="field select">
+                <span class="ico">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="3.6"/>
+                        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+                    </svg>
+                </span>
+                <select id="role">
+                    <option value="student">学生 student</option>
+                    <option value="teacher">教师 teacher</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <span class="ico">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="8" r="3.6"/>
+                        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+                    </svg>
+                </span>
+                <input id="username" placeholder="用户名" autocomplete="off">
+            </div>
+
+            <div class="field">
+                <span class="ico">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="5" y="10.5" width="14" height="9" rx="2"/>
+                        <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>
+                    </svg>
+                </span>
+                <input id="password" type="password" placeholder="密码" autocomplete="off">
+            </div>
+
+            <div class="login-row">
+                <label><input type="checkbox" checked>记住我</label>
+            </div>
+
+            <button id="loginBtn" class="btn btn-solid">登录</button>
+            <p id="loginMsg"></p>
+
+            <div class="divider">演示账号</div>
+            <div class="demo-row">
+                <button class="demo-pill" data-role="student" data-user="s2026" data-pass="stu123">
+                    <b>学生</b> s2026 / stu123
+                </button>
+                <button class="demo-pill" data-role="teacher" data-user="t2026" data-pass="tea123">
+                    <b>教师</b> t2026 / tea123
+                </button>
+            </div>
+
+            <div class="login-status">
+                <span class="dot"></span>
+                <span>服务已连接</span>
+                <code id="banner">读取中…</code>
+            </div>
+        </article>
+
+    </section>
+</div>
+
+<!-- 日志容器（工作区「协议回执」会镜像它的内容） -->
+<div id="log" class="hidden"></div>
+
+<!-- ================= 登录后的工作区 ================= -->
+<div id="main" class="workspace hidden">
+
+    <!-- 顶部：身份条 -->
+    <div class="ws-top">
+        <div class="ws-id">
+            <span class="ws-tag">已登录</span>
+            <h2 id="who">学生 · s2026</h2>
+            <p>已连接课程知识库 · 数据来自 MySQL 的 kb / feedback 表</p>
+        </div>
+        <button id="quitBtn" class="btn btn-ghost">退出登录</button>
+    </div>
+
+    <!-- ---------- 学生端 ---------- -->
+    <section id="studentPanel">
+        <div class="ws-grid">
+
+            <article class="panel col-7">
+                <div class="panel-head">
+                    <span class="eyebrow">ASK</span>
+                    <h3>课程答疑</h3>
+                    <p>输入关键词提问，命中知识库会给出解答与延伸建议</p>
+                </div>
+
+                <div class="ask-bar">
+                    <div class="field no-ico">
+                        <input id="askKeyword" placeholder="输入关键词，例如：三次握手">
+                    </div>
+                    <button id="askBtn" class="btn btn-solid btn-inline">提问</button>
+                </div>
+
+                <div class="chips">
+                    <button class="chip">三次握手</button>
+                    <button class="chip">UDP</button>
+                    <button class="chip">Socket</button>
+                    <button class="chip">OSI</button>
+                    <button class="chip">C/S 架构</button>
+                </div>
+
+                <div id="answerCard" class="answer hidden">
+                    <div class="answer-row">
+                        <span class="answer-label">命中条目</span>
+                        <h4 id="aPoint" class="answer-title"></h4>
+                    </div>
+                    <div class="answer-row">
+                        <span class="answer-label">解答</span>
+                        <p id="aAnswer" class="answer-text"></p>
+                    </div>
+                    <div class="answer-row">
+                        <span class="answer-label">延伸建议</span>
+                        <p id="aAdvice" class="answer-text"></p>
+                    </div>
+                </div>
+
+                <p class="disclaimer">
+                    ※ 以上内容由课程知识库自动匹配生成，仅供参考，不作为最终结论。
+                </p>
+            </article>
+
+            <div class="col-5 stack">
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <span class="eyebrow">FEEDBACK</span>
+                        <h3>提交学习难点</h3>
+                        <p>暂时没弄懂的关键词，上报后进入教师端统计</p>
+                    </div>
+                    <div class="ask-bar">
+                        <div class="field no-ico">
+                            <input id="feedbackKeyword" placeholder="输入还没弄懂的关键词">
+                        </div>
+                        <button id="feedbackBtn" class="btn btn-ghost btn-inline">提交</button>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <span class="eyebrow">LOG</span>
+                        <h3>协议回执</h3>
+                        <p>每次操作对应的原文应答</p>
+                    </div>
+                    <div class="log"></div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- 教师端 ---------- -->
+    <section id="teacherPanel" class="hidden">
+        <div class="ws-grid">
+
+            <article class="panel col-7">
+                <div class="panel-head">
+                    <span class="eyebrow">TOPLIST</span>
+                    <h3>班级高频问题 Top3
+                        <button id="topBtn" class="btn btn-ghost btn-mini">刷新</button>
+                    </h3>
+                    <p>按学生上报次数排序，反映班级最需要补讲的知识点</p>
+                </div>
+                <div id="topList" class="bars">
+                    <div class="empty">点击右上角「刷新」获取数据</div>
+                </div>
+            </article>
+
+            <div class="col-5 stack">
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <span class="eyebrow">KNOWLEDGE</span>
+                        <h3>补充知识库</h3>
+                        <p>入库后立即生效，学生下一次提问即可命中</p>
+                    </div>
+                    <div class="field no-ico" style="margin-bottom:10px;">
+                        <input id="addKeyword" placeholder="关键词，例如：滑动窗口">
+                    </div>
+                    <div class="field no-ico" style="margin-bottom:10px;">
+                        <input id="addAnswer" placeholder="解答内容">
+                    </div>
+                    <div class="field no-ico" style="margin-bottom:14px;">
+                        <input id="addAdvice" placeholder="延伸学习建议">
+                    </div>
+                    <button id="addBtn" class="btn btn-solid" style="width:100%;">入库</button>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <span class="eyebrow">LOG</span>
+                        <h3>协议回执</h3>
+                        <p>每次操作对应的原文应答</p>
+                    </div>
+                    <div class="log"></div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ================= 页脚 ================= -->
+<div class="footer" id="about">
+    <span>© 2026 应答 ACK · 计算机网络与编程 结课设计</span>
+    <span class="foot-links">
+        <a href="tech.html">技术说明</a>
+    </span>
+</div>
+
+<script src="app.js"></script>
+<script>
+/* 演示账号一键填充 */
+document.querySelectorAll('.demo-pill').forEach(function (pill) {
+    pill.addEventListener('click', function () {
+        document.getElementById('role').value = pill.dataset.role;
+        document.getElementById('username').value = pill.dataset.user;
+        document.getElementById('password').value = pill.dataset.pass;
+        document.getElementById('loginBtn').focus();
+    });
+});
+
+/* 把登录页的日志镜像到工作区的「协议回执」 */
+(function () {
+    var src = document.getElementById('log');
+    if (!src) return;
+    document.querySelectorAll('#main .log').forEach(function (dst) {
+        new MutationObserver(function () {
+            dst.innerHTML = src.innerHTML;
+        }).observe(src, { childList: true });
+    });
+})();
+
+/* 演示直达：index.html?as=student / ?as=teacher 自动用演示账号登录 */
+(function () {
+    var as = new URLSearchParams(location.search).get('as');
+    if (as !== 'student' && as !== 'teacher') return;
+    document.getElementById('role').value = as;
+    document.getElementById('username').value = as === 'teacher' ? 't2026' : 's2026';
+    document.getElementById('password').value = as === 'teacher' ? 'tea123' : 'stu123';
+    setTimeout(function () {
+        document.getElementById('loginBtn').click();
+        if (as === 'teacher') {
+            setTimeout(function () { document.getElementById('topBtn').click(); }, 900);
+        } else {
+            setTimeout(function () {
+                document.getElementById('askKeyword').value = '三次握手';
+                document.getElementById('askBtn').click();
+            }, 900);
+        }
+    }, 400);
+})();
+</script>
+
+</body>
+</html>
